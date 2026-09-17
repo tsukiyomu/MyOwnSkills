@@ -1,18 +1,19 @@
 # Myown · 工程协作 Skills
 
-这里整理了我用于真实软件工程工作的 AI Agent skills，重点是学习工程判断、开展测试，并留下可追溯的执行记录。目前使用 9 个 skill，另保留 1 个已停用的 `plan-progress-checkpoint` 目录供历史参考。
+这里整理了我用于真实软件工程工作的 AI Agent skills，重点是学习工程判断、开展测试，并留下可追溯的执行记录。目前使用 10 个 skill，另保留 1 个已停用的 `plan-progress-checkpoint` 目录供历史参考。
 
 我希望这些记录能让人看清 Agent 做了什么、为什么这样做、结果有什么依据。以后修改实现或排查错误时，也能沿着文档找到相关代码、日志和验证结果。各个 skill 都要求分清已经验证的内容和仍需确认的问题。
 
 ## 分类导航
 
-当前使用的技能按用途分为 6 类。点击名称可查看对应的 `SKILL.md`。
+当前使用的技能按用途分为 7 类。点击名称可查看对应的 `SKILL.md`。
 
 | 分类 | 数量 | 用途 |
 | --- | ---: | --- |
 | [项目理解与计划回归](#项目理解与计划回归) | 2 | 熟悉项目，恢复某份计划的目标、进展和下一步上下文 |
 | [实现学习](#实现学习) | 1 | 从 Journal 追到代码、配置和测试，系统理解一次改动的具体实现 |
 | [工程决策说明](#工程决策说明) | 1 | 根据仓库事实解释重要实现选择及其验证范围 |
+| [通用代码风格](#通用代码风格) | 1 | 在项目规则与具体规范之外提供轻量代码风格基线 |
 | [软件测试与 CI/CD](#软件测试与-cicd) | 3 | 设计与执行测试、梳理覆盖范围、分析流水线结果 |
 | [执行结果记录](#执行结果记录) | 1 | 记录一次工作的实际成果、验收证据和未解决的问题 |
 | [Agent 会话分析](#agent-会话分析) | 1 | 复盘 Agent 的执行过程，核对最终结论 |
@@ -49,6 +50,44 @@
 | [evidence-backed-execution-rationale](./evidence-backed-execution-rationale/SKILL.md) | 实现过程中或回看已有改动时，解释重要工程选择及其依据 | 仓库事实、由此发现的问题、实现选择、实际影响和验证范围之间的说明 |
 
 这个 skill 由原来的 `evidence-backed-plan-executor` 调整而来，职责收敛到解释重要决策。它负责识别值得记录的决策，并说明怎样把理由写清楚；不规定统一的实现流程，也不接管进度或 Journal 的组织规则。需要边做边学时，可以补充工程原则和以后识别类似问题的线索；学习模式本身不要求自动暂停或提问。
+
+## 通用代码风格
+
+[general-code-style](./general-code-style/SKILL.md) 是编码任务的跨语言通用基线，与当前仓库及适用的具体规范共同使用，为未被更具体规则覆盖的判断提供 fallback。
+
+| 什么时候使用 | 主要产出 |
+| --- | --- |
+| 编写、修改或审查代码，需要通用风格基线时 | 符合当前项目约定的代码或审查建议；规则的判断与加载由 SKILL.md 承担，细则按需查阅 references/ |
+
+**规则装配 · Code Style Resolution**
+
+先了解当前修改涉及什么项目、语言、框架和目录，才能判断哪些具体规则适用。General 在有无 Specific Skill 的两种情况下都参与：它提供通用基线，Specific 补充或覆盖适用范围内的具体规则。
+
+```mermaid
+flowchart TD
+    task["当前编码任务<br/>明确要修改或审查的代码范围"] --> context["了解当前项目与受影响区域<br/>Repository / Language / Ecosystem / Project Context"]
+    context --> local["读取仓库规则、已有惯例与工具配置<br/>机械格式以仓库 formatter / linter 为准"]
+    context --> available{"当前 Skill catalog 是否提供<br/>匹配该区域的 Specific Code-Style Skill？"}
+    available -->|Yes| specific["加入适用的 Specific Skill<br/>可包含语言、生态、项目类型规范"]
+    available -->|No| fallback["不添加 Specific Skill<br/>继续使用仓库规则与 General"]
+    general["General Code Style<br/>两条分支都使用的通用基线"] --> combine
+    local --> combine
+    specific --> combine
+    fallback --> combine
+    combine["针对当前问题组合适用规则"] --> apply["互补规则共同适用<br/>冲突规则按优先级处理<br/>未覆盖的通用判断由 General 补位"]
+```
+
+**优先级（从高到低）**：Repository Rules → Repository Tooling → Specific Code-Style Skill → General Code Style。
+
+读图时分清三个问题：
+
+- **先了解什么？** 先确认当前代码的项目上下文和已有约束。语言、框架、项目类型决定哪些 Specific Skill 值得匹配；同一仓库里的不同区域可以使用不同组合。
+- **组合哪些规则？** General 提供通用基线，再叠加当前环境确实提供且适用的 Specific Skill；仓库规则与工具约束始终保留。识别到某种语言，不代表对应的 skill 一定存在，也不会自动创建或安装它。
+- **发生冲突怎么办？** 针对同一个问题使用优先级更高的规则；不冲突的规则共同适用。某个 Specific Skill 的存在不会整体停用 General，未覆盖的通用问题仍由 General 补充。
+
+例如，修改 Java + Spring Boot 后端时，若目录中确有相应技能，可以组合 General + Java + Spring Boot，并受仓库规则和工具配置约束；若只有 Java 技能，就组合 General + Java；若两者都没有，仍可使用仓库规则 + General，框架细节再依据项目文档与官方约定处理。这里描述的是组合方式，不表示这些技能已安装。
+
+上述优先级表示**规则的覆盖关系**，不规定技能必须按这个次序加载。Agent 可以先读取 General 的入口，再根据其中的指引识别仓库约束和适用的 Specific Skill；最终执行代码时，仍以优先级更高的适用规则为准。README 说明这套关系，具体判断与按需加载由 SKILL.md 定义。
 
 ## 软件测试与 CI/CD
 
@@ -182,6 +221,8 @@
 ├── evidence-backed-execution-rationale/
 │   └── SKILL.md
 ├── evidence-backed-work-unit-journal/
+│   └── SKILL.md
+├── general-code-style/
 │   └── SKILL.md
 ├── plan-progress-checkpoint/  # 不再使用，保留历史文件
 │   └── SKILL.md
