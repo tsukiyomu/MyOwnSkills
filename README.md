@@ -61,14 +61,14 @@
 
 **规则装配 · Code Style Resolution**
 
-先了解当前修改涉及什么项目、语言、框架和目录，才能判断哪些具体规则适用。General 在有无 Specific Skill 的两种情况下都参与：它提供通用基线，Specific 补充或覆盖适用范围内的具体规则。
+先了解当前修改涉及什么项目、语言、框架和目录，以及任务是在实现代码、处理注释还是做审查，才能判断哪些具体规则适用。General 在有无 Specific Skill 的两种情况下都参与：它提供通用基线，Specific 补充或覆盖适用范围内的具体规则。
 
 ```mermaid
 flowchart TD
-    task["当前编码任务<br/>明确要修改或审查的代码范围"] --> context["了解当前项目与受影响区域<br/>Repository / Language / Ecosystem / Project Context"]
+    task["当前编码任务<br/>明确要修改或审查的代码范围"] --> context["了解当前项目、受影响区域与任务<br/>Language / Ecosystem / Project Context / Task"]
     context --> local["读取仓库规则、已有惯例与工具配置<br/>机械格式以仓库 formatter / linter 为准"]
-    context --> available{"当前 Skill catalog 是否提供<br/>匹配该区域的 Specific Code-Style Skill？"}
-    available -->|Yes| specific["加入适用的 Specific Skill<br/>可包含语言、生态、项目类型规范"]
+    context --> available{"当前 Skill catalog 是否提供<br/>匹配该区域与当前任务的 Specific Skill？"}
+    available -->|Yes| specific["加入适用的 Specific Skill<br/>语言、生态、项目类型或任务专项<br/>如测试注释的 test-code-comments"]
     available -->|No| fallback["不添加 Specific Skill<br/>继续使用仓库规则与 General"]
     general["General Code Style<br/>两条分支都使用的通用基线"] --> combine
     local --> combine
@@ -81,11 +81,23 @@ flowchart TD
 
 读图时分清三个问题：
 
-- **先了解什么？** 先确认当前代码的项目上下文和已有约束。语言、框架、项目类型决定哪些 Specific Skill 值得匹配；同一仓库里的不同区域可以使用不同组合。
+- **先了解什么？** 先确认当前代码的项目上下文和已有约束。语言、框架、项目类型和当前任务决定哪些 Specific Skill 值得匹配；同一仓库里的不同区域可以使用不同组合。
 - **组合哪些规则？** General 提供通用基线，再叠加当前环境确实提供且适用的 Specific Skill；仓库规则与工具约束始终保留。识别到某种语言，不代表对应的 skill 一定存在，也不会自动创建或安装它。
 - **发生冲突怎么办？** 针对同一个问题使用优先级更高的规则；不冲突的规则共同适用。某个 Specific Skill 的存在不会整体停用 General，未覆盖的通用问题仍由 General 补充。
 
 例如，修改 Java + Spring Boot 后端时，若目录中确有相应技能，可以组合 General + Java + Spring Boot，并受仓库规则和工具配置约束；若只有 Java 技能，就组合 General + Java；若两者都没有，仍可使用仓库规则 + General，框架细节再依据项目文档与官方约定处理。这里描述的是组合方式，不表示这些技能已安装。
+
+**当前可用的任务专项示例：测试代码注释**
+
+当前环境提供的 [test-code-comments](<C:/Users/tsukiyomu/.codex/skills/test-code-comments/SKILL.md>) 属于任务专项：为测试、fixture 或 test helper 新增、修改或审查注释时，将它与 General 组合。针对测试注释内容，它提供更具体的指导；General 继续补充未覆盖的通用原则。该 skill 自身也要求先遵守仓库和语言约定。
+
+| 当前任务 | 与 General 的关系 |
+| --- | --- |
+| 新增、修改或审查测试、fixture、test helper 的注释或 docstring | 组合 General + test-code-comments；测试注释问题优先采用适用的专项指导 |
+| 只编写或修改测试逻辑，未涉及注释工作 | 按测试实现任务选择所需技能，不因文件属于测试就强制加载 test-code-comments |
+| 编写或审查生产代码注释 | 使用 General 与其他适用规范，test-code-comments 不接管这一范围 |
+
+这里的优先是规则适用范围上的优先，不是“每次加载 General 都先调用 test-code-comments”。当前 General 没有写死这一技能的路径或调用步骤。由 Agent 根据任务和实际可用的技能选择组合；[OpenAI 官方文档](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills)说明，隐式选择依据任务与技能 description 的匹配，显式指定技能也是一种使用方式。
 
 上述优先级表示**规则的覆盖关系**，不规定技能必须按这个次序加载。Agent 可以先读取 General 的入口，再根据其中的指引识别仓库约束和适用的 Specific Skill；最终执行代码时，仍以优先级更高的适用规则为准。README 说明这套关系，具体判断与按需加载由 SKILL.md 定义。
 
