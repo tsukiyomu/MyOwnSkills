@@ -1,19 +1,20 @@
 # Myown · 工程协作 Skills
 
-这里整理了我用于真实软件工程工作的 AI Agent skills，重点是学习工程判断、开展测试，并留下可追溯的执行记录。目前使用 10 个 skill，另保留 1 个已停用的 `plan-progress-checkpoint` 目录供历史参考。
+这里整理了我用于真实软件工程工作的 AI Agent skills，重点是学习工程判断、开展测试，并留下可追溯的执行记录。目前按不同声明名称收录 12 个在用 skill，另保留 1 个已停用的 `plan-progress-checkpoint` 目录供历史参考。
 
 我希望这些记录能让人看清 Agent 做了什么、为什么这样做、结果有什么依据。以后修改实现或排查错误时，也能沿着文档找到相关代码、日志和验证结果。各个 skill 都要求分清已经验证的内容和仍需确认的问题。
 
 ## 分类导航
 
-当前使用的技能按用途分为 7 类。点击名称可查看对应的 `SKILL.md`。
+当前使用的技能按用途分为 8 类。点击名称可查看对应的 `SKILL.md`。
 
 | 分类 | 数量 | 用途 |
 | --- | ---: | --- |
 | [项目理解与计划回归](#项目理解与计划回归) | 2 | 熟悉项目，恢复某份计划的目标、进展和下一步上下文 |
 | [实现学习](#实现学习) | 1 | 从 Journal 追到代码、配置和测试，系统理解一次改动的具体实现 |
 | [工程决策说明](#工程决策说明) | 1 | 根据仓库事实解释重要实现选择及其验证范围 |
-| [通用代码风格](#通用代码风格) | 1 | 在项目规则与具体规范之外提供轻量代码风格基线 |
+| [代码风格与注释](#代码风格与注释) | 2 | 提供通用代码风格基线，以及测试注释的专项指导 |
+| [文档结构与维护](#文档结构与维护) | 1 | 初始化或整理文档目录，记录项目约定，维护索引和引用 |
 | [软件测试与 CI/CD](#软件测试与-cicd) | 3 | 设计与执行测试、梳理覆盖范围、分析流水线结果 |
 | [执行结果记录](#执行结果记录) | 1 | 记录一次工作的实际成果、验收证据和未解决的问题 |
 | [Agent 会话分析](#agent-会话分析) | 1 | 复盘 Agent 的执行过程，核对最终结论 |
@@ -51,7 +52,7 @@
 
 这个 skill 由原来的 `evidence-backed-plan-executor` 调整而来，职责收敛到解释重要决策。它负责识别值得记录的决策，并说明怎样把理由写清楚；不规定统一的实现流程，也不接管进度或 Journal 的组织规则。需要边做边学时，可以补充工程原则和以后识别类似问题的线索；学习模式本身不要求自动暂停或提问。
 
-## 通用代码风格
+## 代码风格与注释
 
 [general-code-style](./general-code-style/SKILL.md) 是编码任务的跨语言通用基线，与当前仓库及适用的具体规范共同使用，为未被更具体规则覆盖的判断提供 fallback。
 
@@ -89,7 +90,7 @@ flowchart TD
 
 **当前可用的任务专项示例：测试代码注释**
 
-当前环境提供的 [test-code-comments](<C:/Users/tsukiyomu/.codex/skills/test-code-comments/SKILL.md>) 属于任务专项：为测试、fixture 或 test helper 新增、修改或审查注释时，将它与 General 组合。针对测试注释内容，它提供更具体的指导；General 继续补充未覆盖的通用原则。该 skill 自身也要求先遵守仓库和语言约定。
+本目录收录的 [test-code-comments](./test-code-comments/SKILL.md) 属于任务专项：为测试、fixture 或 test helper 新增、修改或审查注释时，将它与 General 组合。针对测试注释内容，它提供更具体的指导；General 继续补充未覆盖的通用原则。该 skill 自身也要求先遵守仓库和语言约定。
 
 | 当前任务 | 与 General 的关系 |
 | --- | --- |
@@ -100,6 +101,20 @@ flowchart TD
 这里的优先是规则适用范围上的优先，不是“每次加载 General 都先调用 test-code-comments”。当前 General 没有写死这一技能的路径或调用步骤。由 Agent 根据任务和实际可用的技能选择组合；[OpenAI 官方文档](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills)说明，隐式选择依据任务与技能 description 的匹配，显式指定技能也是一种使用方式。
 
 上述优先级表示**规则的覆盖关系**，不规定技能必须按这个次序加载。Agent 可以先读取 General 的入口，再根据其中的指引识别仓库约束和适用的 Specific Skill；最终执行代码时，仍以优先级更高的适用规则为准。README 说明这套关系，具体判断与按需加载由 SKILL.md 定义。
+
+## 文档结构与维护
+
+| Skill | 适用场景 | 主要产出 |
+| --- | --- | --- |
+| [general-docs-structure](./General-docs-structure/SKILL.md) | 首次建立文档目录，整理已有文档，或维护分类、归档与引用 | 按文档职责组织的目录、阅读索引、项目文档约定，以及迁移后更新的引用 |
+
+它以 `architecture/`、`guides/`、`plans/`、`reports/` 和 `showcase/` 作为常用一级分类，再按用途、业务或阶段细分。只创建当前内容需要的目录，小项目可以保持扁平结构。报告按需区分执行记录、调查分析和学习讲解；文档完成或暂停不等于已经过时，不会因此自动归档。
+
+**先遵守项目约定，再用通用方法补充空缺。** 初始化前会检查 `AGENTS.md`、README、贡献指南、文档构建配置和已有目录惯例。没有 `docs/README.md`，也不表示项目没有约定；已经声明的规则与从目录观察到的习惯需要分清。
+
+首次建立结构时，把实际采用的分类、命名和维护方式记入项目已有的约定文件；后续调整约定时也同步更新。如果没有合适的维护位置，可在文档根目录的 `README.md` 中增加简短的“文档约定”。已有规则通过链接引用，避免在多处复制，也不把整个 skill 原样搬进项目。
+
+项目形成具体约定后，这个 skill 仍可用于文档归类、索引维护和引用检查。整理时沿用项目规则，只调整本次需要的部分；文件迁移后更新相关链接，保留历史版本、日期和证据。它负责文档的组织与维护，`test-engineering-doc-mapper` 则负责核对测试文档与代码、测试及 CI 是否一致。
 
 ## 软件测试与 CI/CD
 
@@ -203,6 +218,9 @@ flowchart TD
 
 可以参考下面的请求，补上自己的项目材料：
 
+- 使用 `general-docs-structure`，先检查这个项目已有的文档约定，再根据现有内容建立或整理文档目录。将本次采用的新约定写入已有维护位置；没有合适位置时写入文档根目录 README，并同步索引和受影响的引用。
+- 使用 `test-code-comments`，对照这些测试、fixture 和 helper 的实现完善注释，说明测试意图、受控依赖、观察点及断言依据，保留原有测试行为。
+
 - 使用 `work-unit-implementation-walkthrough`，以这份 Journal 为入口，核对对应版本的代码、diff 和测试。先给出完整学习路线，再逐项讲解本次改动的具体实现，用关键代码和一个具体例子串起运行过程，说明测试断言怎样验证结果。
 
 - 按这份实施计划和仓库规则完成指定任务，依据验收结果更新已有任务记录。重要工程选择按 `evidence-backed-execution-rationale` 解释，并按 `evidence-backed-work-unit-journal` 将结果、关键决策和证据写进同一份 Journal；详细理由按需放入同文件附录。
@@ -236,11 +254,17 @@ flowchart TD
 │   └── SKILL.md
 ├── general-code-style/
 │   └── SKILL.md
+├── General-docs-structure/
+│   └── SKILL.md
+├── General-docs-structure-zh/  # 同名技能副本，不重复计数
+│   └── SKILL.md
 ├── plan-progress-checkpoint/  # 不再使用，保留历史文件
 │   └── SKILL.md
 ├── plan-reentry-guide/
 │   └── SKILL.md
 ├── project-reentry-guide/
+│   └── SKILL.md
+├── test-code-comments/
 │   └── SKILL.md
 ├── test-engineering-doc-mapper/
 │   └── SKILL.md
@@ -248,7 +272,9 @@ flowchart TD
     └── SKILL.md
 ```
 
-`ci-cd-agent-report` 的目录名与 `SKILL.md` 中声明的名称 `ci-cd-agent-result-reporter` 不同，查找文件时以目录名为准。
+`ci-cd-agent-report` 声明的 skill 名称为 `ci-cd-agent-result-reporter`；`General-docs-structure` 声明的名称为 `general-docs-structure`。查找文件时以实际目录名为准，本文链接保留目录大小写。
+
+`General-docs-structure-zh` 当前与 `General-docs-structure` 的 `SKILL.md` 内容相同，均为英文，且声明同一个 skill 名称。因此分类和数量只计一次，入口链接使用 `General-docs-structure`；两个目录均保留。
 
 部分技能还附有以下资源：
 
