@@ -1,16 +1,17 @@
 # Myown · 工程协作 Skills
 
-这里整理了我用于真实软件工程工作的 AI Agent skills，重点是学习工程判断、开展测试，并留下可追溯的执行记录。目前按不同声明名称收录 12 个在用 skill，另保留 1 个已停用的 `plan-progress-checkpoint` 目录供历史参考。
+这里整理了我用于工程和研究工作的 AI Agent skills，重点是学习工程判断、开展测试，并留下可追溯的执行记录。目前按不同声明名称收录 13 个在用 skill，另保留 1 个已停用的 `plan-progress-checkpoint` 目录供历史参考。
 
 我希望这些记录能让人看清 Agent 做了什么、为什么这样做、结果有什么依据。以后修改实现或排查错误时，也能沿着文档找到相关代码、日志和验证结果。各个 skill 都要求分清已经验证的内容和仍需确认的问题。
 
 ## 分类导航
 
-当前使用的技能按用途分为 8 类。点击名称可查看对应的 `SKILL.md`。
+当前使用的技能按用途分为 9 类。点击名称可查看对应的 `SKILL.md`。
 
 | 分类 | 数量 | 用途 |
 | --- | ---: | --- |
 | [项目理解与计划回归](#项目理解与计划回归) | 2 | 熟悉项目，恢复某份计划的目标、进展和下一步上下文 |
+| [研究方向校准](#研究方向校准) | 1 | 检查局部成果对总目标的贡献，寻找遗漏的问题，比较下一轮投入 |
 | [实现学习](#实现学习) | 1 | 从 Journal 追到代码、配置和测试，系统理解一次改动的具体实现 |
 | [工程决策说明](#工程决策说明) | 1 | 根据仓库事实解释重要实现选择及其验证范围 |
 | [代码风格与注释](#代码风格与注释) | 2 | 提供通用代码风格基线，以及测试注释的专项指导 |
@@ -29,6 +30,10 @@
 | --- | --- | --- |
 | [project-reentry-guide](./project-reentry-guide/SKILL.md) | 离开项目一段时间后，重新了解目标、关键流程、术语和进展 | 项目回归指南，说明系统用途、已完成的工作、测试所能证明的内容、剩余问题和参考文档 |
 | [plan-reentry-guide](./plan-reentry-guide/SKILL.md) | 回到某份正在推进的计划，恢复足够继续工作的上下文 | 带日期的计划回归指南，说明工作起因、当前进展、未解决的问题、下一步理由和阅读入口 |
+
+## 研究方向校准
+
+[research-direction-review](./research-direction-review/SKILL.md)（试用）适合连续做了几轮实验、准备决定下一轮投入时使用。Agent 默认每五轮从总目标重新提问，找出可能改变优先级的盲点，给出最小验证和改变建议的条件。人工可以补充遗漏的经验或反例，并最终决定方向。
 
 ## 实现学习
 
@@ -227,6 +232,7 @@ flowchart TD
 - 使用 `evidence-backed-execution-rationale`，结合当前代码和测试解释这次依赖替换的依据、影响及验证范围，并补充相关工程原则。
 - 使用 `evidence-backed-work-unit-journal`，把这份冗长记录改写为简短 Journal，保留实际成果、与计划的差异、关键决策、验收依据和未解决的问题，并链接原始证据。
 - 使用 `plan-reentry-guide`，结合这份计划和近期 Journal，说明为什么做这项工作、进展到了哪里，以及下一步为什么先做这个任务。
+- 用 `$research-direction-review` 复盘最近五轮。如果暂时放下当前方案，我们漏问了什么？下一轮还值得沿原路线做吗？
 - 使用 `agent-assisted-testing` 的 design 模式，结合需求、现有测试和项目基线，整理当前功能的风险及候选测试场景。
 - 使用 `test-engineering-doc-mapper`，对照代码、测试和 CI 检查这份测试说明，修正覆盖范围和依赖描述。
 - 使用 `ci-cd-agent-result-reporter`，根据这次流水线日志和测试报告整理结果，说明失败原因及依据，列出未执行的阶段。
@@ -263,6 +269,8 @@ flowchart TD
 ├── plan-reentry-guide/
 │   └── SKILL.md
 ├── project-reentry-guide/
+│   └── SKILL.md
+├── research-direction-review/
 │   └── SKILL.md
 ├── test-code-comments/
 │   └── SKILL.md
