@@ -33,7 +33,7 @@
 
 ## 研究方向校准
 
-[research-direction-review](./research-direction-review/SKILL.md)（试用）适合连续做了几轮实验、准备决定下一轮投入时使用。Agent 默认每五轮从总目标重新提问，找出可能改变优先级的盲点，给出最小验证和改变建议的条件。人工可以补充遗漏的经验或反例，并最终决定方向。
+[research-direction-review](./research-direction-review/SKILL.md)（试用）适合连续做了几轮实验、准备决定下一轮投入时使用。Agent 默认每五轮从总目标重新提问，检查评估方法、适用条件与重复投入。每次复盘更新[交互式研究路线图](./research-direction-review/references/roadmap.md)，按轮次回看证据、原计划和实际选择。若复盘反复没有新发现或遗漏同类领域问题，可进一步[评估校准效果和专用化需求](./research-direction-review/references/effectiveness.md)。人工可以补充经验或反例，并最终决定方向。
 
 ## 实现学习
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Agent 自主研究中的局部聚焦与宏观方向校准"
-  short_description: "每五轮回看局部改进对总目标的贡献，找出遗漏的问题，比较下一轮投入"
-  default_prompt: "用 $research-direction-review 复盘最近几轮研究，找出当前路线没问过但可能改变优先级的问题，建议下一轮把时间花在哪里。"
+  short_description: "每五轮检查评估方法与适用条件，用交互路线图追踪校准带来的实际变化"
+  default_prompt: "用 $research-direction-review 复盘最近五轮，检查评估方法和适用条件，找出还有哪些问题值得验证，在交互路线图中记录相对原计划的变化和下一步。"

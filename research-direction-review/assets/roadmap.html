@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>研究路线图</title>
+<style>
+:root {
+  --sky:#66ccff; --link:#12678e; --sea:#177caa; --ink:#15364c; --soft:#48657a;
+  --cloud:#ecf8ff; --line:#d7e6ed; --paper:#fff; --radius:20px;
+  font:16px/1.7 "Geist","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:#f2f7fa; font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,figure,ul{margin:0}
+body{min-height:100dvh;overflow-wrap:anywhere}
+button,a,summary{color:inherit;cursor:pointer;touch-action:manipulation}
+button{font:inherit;border:0;background:none;padding:0;transition:transform .18s}
+button:active{transform:scale(.98)}
+a{color:var(--link);text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #157db3;outline-offset:4px}
+.wrap{width:min(1192px,91%);margin:auto}
+.mast{position:relative;isolation:isolate;background:linear-gradient(118deg,#fff 15%,#e3f7ff 71%,#b5e8ff);overflow:hidden;border-top:4px solid var(--sky)}
+.score{position:absolute;width:55%;height:100%;right:0;bottom:0;z-index:-1;pointer-events:none}
+.mast .wrap{padding:28px 0 31px}
+.top,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top{justify-content:space-between;gap:8px}
+.meta,.sub,footer,summary{font-size:.84rem;color:var(--soft)}
+.meta{font-weight:600;letter-spacing:.04em}
+.brand{display:flex;align-items:center;gap:11px}
+.wave{width:38px;height:28px;display:flex;align-items:center;gap:3px}
+.wave i{width:3px;border-radius:2px;background:var(--sea)}
+.wave i:nth-child(even){background:#3ab4f1}
+.tools{display:flex;gap:10px;align-items:center}
+.tools a,.jump{font-size:.84rem;font-weight:600;text-decoration:none;padding:7px 15px;background:#ffffffc9;border:1px solid #c7dfe9;border-radius:24px;color:var(--link)}
+.tools a:hover,.jump:hover{border-color:var(--sea);background:white}
+h1{font-size:clamp(1.85rem,3vw,2.65rem);letter-spacing:.016em;line-height:1.28;margin:14px 0 10px}
+#goal{font-size:1.03rem;max-width:78%;color:#314f64}
+main{padding:23px 0 32px}
+.box{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 7px 25px #26465b06}
+#intro{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin:0 2px 18px}
+#intro strong{font-size:.91rem;color:var(--link);margin-right:12px}
+#summary{font-size:.96rem}
+#progress{flex-shrink:0;font-size:.88rem;color:var(--soft)}
+#progress b{font-size:1.15rem;color:var(--link)}
+#timeline{display:flex;overflow-x:auto;padding:17px 12px 15px;scrollbar-width:thin;scrollbar-color:#bedbe9 transparent}
+.stop{position:relative;display:grid;grid-template-rows:auto 23px auto auto;justify-items:center;align-items:center;align-content:start;flex:1 0 125px;gap:4px;padding:6px 3px;border-radius:12px;line-height:1.5}
+.stop .time{font-size:1.14rem;font-weight:700;letter-spacing:.025em}
+.stop .caption{font-size:.94rem;font-weight:550}
+.stop small{font-size:.76rem;color:var(--soft)}
+.dot{position:relative;border-radius:50%;width:12px;height:12px;background:#fff;border:2px solid #aac4d3;z-index:1;box-shadow:0 0 0 4px white}
+.stop:before{content:"";position:absolute;top:calc(6px + 1.71rem + 15px);width:100%;border-top:2px dashed #cbdee6}
+.stop:first-child:before{left:50%;width:50%}
+.stop:last-child:before{right:50%;width:50%}
+.stop:only-child:before{display:none}
+.stop.done .dot{background:var(--sky);border-color:var(--sea)}
+.stop[aria-pressed=true] .dot{width:16px;height:16px;background:white;border:4px solid var(--sea);box-shadow:0 0 0 5px #caf0ff}
+.stop[aria-pressed=true],.stop:hover{color:var(--link)}
+.stop[aria-pressed=true] small{color:var(--link);font-weight:650}
+.stop:hover .dot{border-color:var(--sea)}
+#detail{margin-top:20px;overflow:hidden}
+.pad{padding:24px 31px}
+.eyebrow{font-size:.82rem;font-weight:650;color:var(--link);letter-spacing:.06em}
+#stamp{font-weight:400;color:var(--soft);letter-spacing:0;font-size:.83rem}
+h2{font-size:clamp(1.27rem,2vw,1.62rem);letter-spacing:.01em;margin:7px 0 8px;line-height:1.5;text-wrap:balance}
+#decision{max-width:68em;color:#38566a;font-size:.96rem}
+#paths{display:grid;grid-template-columns:1.18fr 1fr;align-items:stretch;background:#f8fcfe;border-block:1px solid var(--line)}
+.weave{display:grid;grid-template-columns:36% 51%;justify-content:space-between;align-items:center;position:relative;min-width:0;padding:25px 32px;isolation:isolate;background:radial-gradient(#cfe2ed 0.85px,transparent 1px) 0 0/15px 15px,linear-gradient(110deg,#f0faff,#fafdff)}
+#connectors{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.origin{background:#153e57;color:white;border-radius:15px;padding:20px 12px;text-align:center;box-shadow:0 6px 16px #10426015}
+.origin b{display:block;letter-spacing:.04em;font-size:1.05rem}
+.origin small{color:#aae6ff;font-size:.79rem}
+#choices{display:grid;gap:15px}
+.branch{min-height:57px;display:flex;align-items:center;gap:12px;text-align:left;border-radius:12px;background:white;padding:13px 15px;border:1px solid #c5dce7;box-shadow:0 3px 7px #25435d06}
+.branch:hover{border-color:#4ebae8}
+.branch[aria-pressed=true]{border-color:#48b8ed;background:#def5ff;box-shadow:0 0 0 2px #66ccff40}
+.branch span,.tag{flex:none;font-size:.76rem;padding:2px 7px;border-radius:6px;color:#466578;background:#edf3f6}
+.branch:first-child span,.tag{background:#154a65;color:white}
+.branch b{font-size:.94rem;font-weight:600}
+#reason{background:#f5fbfe;border-left:1px solid var(--line);align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:25px 31px}
+h3{font-size:1.1rem;line-height:1.55}
+#reason p{font-size:.92rem;line-height:1.75;margin-top:7px}
+#trigger{margin-top:12px;padding-top:12px;border-top:1px solid #d4e6ee;color:#315970}
+#trigger b{font-size:.82rem;color:var(--link);margin-right:9px}
+#proof{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:32px}
+#proof:has(#rates[hidden]) .facts{grid-column:1/-1}
+.facts{display:grid;gap:12px}
+.fact{font-size:.92rem;line-height:1.8;color:#395568}
+.fact strong{color:var(--ink);font-weight:650;margin-right:10px}
+#proof h3,#rates figcaption{margin-bottom:1px;font-size:1rem;font-weight:650}
+#rates{border-left:1px solid var(--line);padding-left:31px;min-width:0}
+.rate-row{margin-top:15px}
+.rate-row .top{font-size:.87rem}
+.rate-row b{font-size:1.08rem;color:var(--link);padding-left:10px}
+.track{height:8px;border-radius:20px;background:#e6f0f5;margin-top:6px}
+.track div{background:#58c4f7;height:100%;border-radius:inherit}
+.rate-row:nth-of-type(even) .track div{background:#5890ab}
+.axis{display:flex;justify-content:space-between;color:var(--soft);font-size:.76rem;margin-top:4px}
+#next{margin-top:20px;padding-top:15px;border-top:1px solid var(--line)}
+#sources{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px 18px;padding:17px 31px;background:#fbfdfe;border-top:1px solid var(--line);font-size:.85rem}
+#sources a{text-decoration:none;border-bottom:1px solid #99cfe8}
+#sources a:hover{border-color:currentColor}
+#end{margin-top:17px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+details{max-width:78%;padding:7px 2px}
+summary{color:var(--link)}
+details p{margin-top:9px;font-size:.87rem;color:var(--soft)}
+.jump{flex:none}
+#error{color:#8b3535}
+@media(max-width:925px){
+  .wrap{width:94%}
+  #goal{max-width:95%}
+  .score{opacity:.48}
+  .pad,.weave,#reason{padding:22px}
+  .weave{grid-template-columns:35% 54%}
+  .branch{gap:7px;padding:10px}
+  #proof{gap:18px}
+  #rates{padding-left:21px}
+  #sources{padding:16px 22px}
+}
+@media(max-width:760px){
+  .mast .wrap{padding:17px 0 20px}
+  .wrap{width:calc(100% - 28px)}
+  .score{width:70%;opacity:.28}
+  .tools a{padding:4px 10px}
+  .wave{display:none}
+  #goal{font-size:.92rem;max-width:100%}
+  .meta{font-size:.76rem;letter-spacing:0}
+  #intro{flex-direction:column-reverse;gap:4px;margin-bottom:13px}
+  #summary{font-size:.89rem}
+  main{padding-top:14px}
+  #timeline{padding:8px 6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 0}
+  .stop{gap:1px;grid-template-rows:auto 18px auto auto;padding:7px 2px}
+  .stop .time{font-size:1rem}
+  .stop:before{top:calc(1.5rem + 16px)}
+  .stop:nth-child(3n+1):before{left:50%;width:50%}
+  .stop:nth-child(3n):before{left:0;width:50%}
+  .stop:nth-child(3n+1):last-child:before{display:none}
+  .stop[aria-pressed=true]{background:#f1faff}
+  .stop .caption{font-size:.87rem}
+  #detail{margin-top:13px}
+  .pad,.weave,#reason{padding:18px}
+  #paths,#proof{grid-template-columns:1fr}
+  #reason{border-top:1px solid var(--line);border-left:none}
+  #rates{border:0;border-top:1px solid var(--line);padding:15px 0 0}
+  #choices{gap:12px}
+  .origin{padding:14px 6px}
+  .origin b,.branch b{font-size:.88rem}
+  .origin small{font-size:.7rem}
+  .branch{min-height:51px}
+  .branch span{font-size:.69rem;padding:2px 5px}
+  .branch b{line-height:1.45}
+  #sources{padding:16px 18px}
+  #end{flex-wrap:wrap;align-items:flex-start}
+  details{max-width:100%;flex:1 1 48%}
+  .jump{font-size:.78rem;padding:7px 11px}
+}
+@media(max-width:390px){
+  .weave{padding:16px 10px;grid-template-columns:32% 58%}
+  .origin small{display:none}
+  .branch{padding:9px 7px;gap:5px}
+  .branch b{font-size:.82rem}
+  .meta{font-size:.7rem}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <svg class="score" aria-hidden="true" viewBox="0 0 680 210" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="fade">
+        <stop stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#66ccff" stop-opacity=".6"/><stop offset="1" stop-color="#fff"/>
+      </linearGradient>
+    </defs>
+    <g id="staff" fill="none" stroke="url(#fade)" stroke-width="1.35"></g>
+    <g fill="white" stroke="#53b8e5" stroke-width="2.5">
+      <circle cx="333" cy="85" r="5"/><circle cx="456" cy="69" r="8"/>
+      <circle cx="569" cy="126" r="4"/>
+    </g>
+    <g fill="white"><path d="M380 27q0 15 15 15-15 0-15 15 0-15-15-15 15 0 15-15M596 151q0 15 15 15-15 0-15 15 0-15-15-15 15 0 15-15"/></g>
+  </svg>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <span class="wave" aria-hidden="true"><i style="height:7px"></i><i style="height:15px"></i><i style="height:25px"></i><i style="height:13px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:4px"></i></span>
+        <span class="meta" id="period"></span>
+      </div>
+      <div class="tools"><a id="notesFile" hidden>文字记录</a></div>
+    </div>
+    <h1 id="title">研究路线图</h1>
+    <p id="goal"></p>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>此图需要 JavaScript 才能切换轮次。也可以阅读对应的文字记录。</noscript>
+  <p id="error" role="alert" hidden></p>
+  <div id="intro">
+    <p id="summary"></p><span id="progress"></span>
+  </div>
+  <nav class="box" id="timeline" aria-label="选择复盘记录"></nav>
+  <article id="detail" class="box" hidden>
+    <div class="pad" aria-live="polite">
+      <div class="top"><span class="eyebrow" id="topic"></span><span id="stamp"></span></div>
+      <h2 id="question"></h2>
+      <p id="decision"></p>
+    </div>
+    <section id="paths" aria-label="比较研究方向">
+      <div class="weave">
+        <svg id="connectors" aria-hidden="true"></svg>
+        <div class="origin"><b>下一步选择</b><small>点选分支看依据</small></div>
+        <div id="choices" role="group" aria-label="切换分支"></div>
+      </div>
+      <div id="reason" aria-live="polite">
+        <div class="row"><span class="tag" id="tag"></span><h3 id="pathTitle"></h3></div>
+        <p id="why"></p><p id="trigger"></p>
+      </div>
+    </section>
+    <section class="pad" id="proof" aria-label="核对依据">
+      <div class="facts" id="facts"></div>
+      <figure id="rates"></figure>
+    </section>
+    <nav id="sources" aria-label="原始资料"></nav>
+  </article>
+  <div id="end">
+    <details id="notes"><summary>评估方法与局限</summary></details>
+    <button class="jump" id="jump" hidden>回到最新记录</button>
+  </div>
+</main>
+<script type="application/json" id="data">__ROADMAP_JSON__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const tag = (name, text, cls) => {
+  const el = document.createElement(name);
+  el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+};
+const curve = (svg, d, attrs = {}) => {
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", d);
+  for (const [key, value] of Object.entries(attrs)) path.setAttribute(key, value);
+  svg.append(path);
+};
+let data, latest;
+function wire() {
+  if ($("paths").hidden) return;
+  const svg = $("connectors");
+  const box = svg.getBoundingClientRect();
+  const from = document.querySelector(".origin").getBoundingClientRect();
+  const x = from.right - box.left - 1;
+  const y = from.top + from.height / 2 - box.top;
+  svg.replaceChildren();
+  for (const el of $("choices").children) {
+    const to = el.getBoundingClientRect();
+    const x1 = to.left - box.left + 1;
+    const y1 = to.top + to.height / 2 - box.top;
+    const selected = el.getAttribute("aria-pressed") === "true";
+    const mid = (x + x1) / 2;
+    curve(svg, "M"+x+" "+y+" C"+mid+" "+y+" "+mid+" "+y1+" "+x1+" "+y1, {
+      fill:"none", stroke:selected ? "#219fd5" : "#91b3c6",
+      "stroke-width":selected ? 3 : 1.7, "stroke-dasharray":selected ? "none" : "4 3"
+    });
+  }
+}
+function branchAt(step, index) {
+  const branch = step.branches[index];
+  Array.from($("choices").children).forEach((el, i) => el.setAttribute("aria-pressed", i === index));
+  $("pathTitle").textContent = branch.name;
+  $("why").textContent = branch.why;
+  $("tag").textContent = branch.tag || (index ? "备选" : "首选");
+  $("trigger").replaceChildren(tag("b", "换路条件"), branch.when);
+  wire();
+}
+function showBranches(step) {
+  $("paths").hidden = !step.branches?.length;
+  $("choices").replaceChildren();
+  if ($("paths").hidden) return;
+  step.branches.forEach((branch, i) => {
+    const button = tag("button", "", "branch");
+    button.append(tag("span", branch.tag || (i ? "备选" : "首选")), tag("b", branch.name));
+    button.onclick = () => branchAt(step, i);
+    $("choices").append(button);
+  });
+  branchAt(step, 0);
+}
+function addFact(parent, title, value, id) {
+  if (!value) return;
+  const p = tag("p", "", "fact");
+  if (id) p.id = id;
+  p.append(tag("strong", title), value);
+  parent.append(p);
+}
+function showProof(step) {
+  const facts = $("facts"), rates = $("rates");
+  facts.replaceChildren();
+  rates.replaceChildren();
+  const pending = step.kind === "planned" || step.kind === "missed";
+  if (!pending) {
+    addFact(facts, "校准前", step.before);
+    addFact(facts, "复盘变化", step.change);
+    addFact(facts, "核对结果", step.evidence);
+    addFact(facts, "原定问题", step.plan);
+  }
+  $("proof").hidden = pending;
+  rates.hidden = !step.rates?.length;
+  if (!rates.hidden) {
+    rates.append(tag("figcaption", step.metric));
+    const maxPct = Math.ceil(Math.max(...step.rates.map(([,n,total]) => 100*n/total))) || 1;
+    for (const [label,n,total] of step.rates) {
+      const row = tag("div", "", "rate-row"), head = tag("div", "", "top");
+      const value = tag("span", n + " / " + total);
+      value.append(tag("b", (100*n/total).toFixed(2)+"%"));
+      head.append(tag("span", label), value);
+      const track = tag("div", "", "track"), bar = tag("div", "");
+      bar.style.width = (10000*n/total/maxPct)+"%";
+      track.append(bar);
+      row.append(head, track);
+      rates.append(row);
+    }
+    const axis = tag("div", "", "axis");
+    axis.append(tag("span","0%"),tag("span",maxPct+"%"));
+    rates.append(axis);
+  }
+  addFact(rates.hidden ? facts : rates, "下次复查", step.next, "next");
+  $("sources").replaceChildren(tag("b", "原始资料"));
+  $("sources").hidden = !step.sources?.length;
+  for (const [name, url] of step.sources || []) {
+    const a = tag("a", name);
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    $("sources").append(a);
+  }
+}
+function choose(i, changeHash = true) {
+  const step = data.steps[i];
+  if (changeHash) history.replaceState(null, "", "#" + encodeURIComponent(step.id));
+  const nav = $("timeline"), button = nav.children[i];
+  Array.from(nav.children).forEach((el,j) => el.setAttribute("aria-pressed", i === j));
+  nav.scrollLeft = button.offsetLeft - nav.offsetLeft - (nav.clientWidth - button.offsetWidth) / 2;
+  $("detail").hidden = false;
+  $("jump").hidden = latest === i || latest < 0;
+  $("topic").textContent = step.label+"　/　"+step.topic;
+  $("stamp").textContent = step.kind === "baseline" ? step.observed :
+    [step.observed, data.states[step.kind]].filter(Boolean).join("　·　");
+  $("question").textContent = step.question;
+  $("decision").textContent = step.kind === "planned" ? step.plan :
+    step.kind === "missed" ? step.evidence : step.decision;
+  showBranches(step);
+  showProof(step);
+}
+function fromHash() {
+  let key;
+  try { key = decodeURIComponent(location.hash.slice(1)); } catch { key = ""; }
+  const index = data.steps.findIndex(s => s.id === key);
+  choose(index === -1 ? Math.max(0,latest) : index, false);
+}
+function init() {
+  data = JSON.parse($("data").textContent);
+  for (let i = 0; i <= 12; i++) {
+    curve($("staff"), "M0 "+(162+i*4)+" C240 "+(140-i*21)+" 297 "+(24+i*15)+" 420 "+(45+i*5)+" S590 "+(221-i*9)+" 704 "+(70-i*10));
+  }
+  document.title = data.title;
+  $("title").textContent = data.title;
+  $("period").textContent = data.period || "研究方向校准";
+  $("goal").textContent = data.goal;
+  $("summary").replaceChildren(tag("strong","当前判断"),data.summary);
+  if (data.notesFile) {
+    $("notesFile").hidden = false;
+    $("notesFile").href = encodeURIComponent(data.notesFile);
+  }
+  $("notes").hidden = !data.notes?.length;
+  for (const note of data.notes || []) $("notes").append(tag("p",note));
+  const work = data.steps.filter(s => s.kind !== "baseline");
+  const done = s => !["planned","missed"].includes(s.kind);
+  $("progress").hidden = work.length === 0;
+  $("progress").replaceChildren("已检查　",tag("b",work.filter(done).length)," / "+work.length);
+  latest = -1;
+  data.steps.forEach((step,i) => {
+    if (done(step)) latest = i;
+    const button = tag("button", "", done(step) ? "stop done" : "stop");
+    const status = step.kind === "baseline" ? "起始对照" : data.states[step.kind];
+    button.append(tag("span",step.label,"time"),tag("span","","dot"),
+      tag("span",step.topic,"caption"),tag("small",status));
+    button.onclick = () => choose(i);
+    $("timeline").append(button);
+  });
+  for (const group of [$("timeline"),$("choices")]) {
+    group.onkeydown = event => {
+      const index = Array.from(group.children).indexOf(event.target);
+      const next = {ArrowLeft:index-1,ArrowRight:index+1,ArrowUp:index-1,ArrowDown:index+1,
+                    Home:0,End:group.children.length-1}[event.key];
+      if (!group.children[next]) return;
+      event.preventDefault();
+      group.children[next].focus({preventScroll:true});
+      group.children[next].click();
+    };
+  }
+  $("jump").onclick = () => {
+    choose(latest);
+    $("timeline").children[latest].focus({preventScroll:true});
+  };
+  fromHash();
+  new ResizeObserver(wire).observe($("choices"));
+  window.addEventListener("hashchange",fromHash);
+}
+try {init()} catch(error) {
+  $("error").hidden = false;
+  $("error").textContent = "路线图未能载入，请核对数据文件。"+error.message;
+}
+</script>
+</body>
+</html>
